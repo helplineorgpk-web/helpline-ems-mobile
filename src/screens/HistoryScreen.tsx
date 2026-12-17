@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "../auth";
 import { api } from "../api";
 import { Badge, Card, EmptyState, IconWell, Screen, SectionLabel, Title } from "../components/ui";
@@ -62,6 +63,13 @@ export function HistoryScreen() {
                       ? `Out ${formatTime(row.checkOutAt)} · ${durationBetween(row.checkInAt, row.checkOutAt)}`
                       : "Still on duty"}
                   </Text>
+                  {row.manualEntry || row.adminName ? (
+                    <View style={styles.adminRow}>
+                      <Ionicons color={colors.leafDark} name="shield-checkmark-outline" size={13} />
+                      <Text style={styles.adminText}>{row.manualEntry ? "Marked by admin" : "Times corrected by admin"}</Text>
+                    </View>
+                  ) : null}
+                  {row.adminNote ? <Text style={styles.adminNote}>“{row.adminNote}”</Text> : null}
                 </View>
                 <Badge
                   label={row.checkOutAt ? (row.autoCheckedOut ? "Auto out" : "Out") : "On duty"}
@@ -107,6 +115,9 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 12 },
   strong: { fontWeight: "800", color: colors.ink, fontSize: 16 },
   meta: { color: colors.muted, marginTop: 3, fontWeight: "600", fontSize: 13 },
+  adminRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 6 },
+  adminText: { color: colors.leafDark, fontWeight: "700", fontSize: 12 },
+  adminNote: { color: colors.muted, marginTop: 2, fontSize: 12, fontStyle: "italic" },
   body: { marginTop: 12, color: colors.ink, fontSize: 15, lineHeight: 22, fontWeight: "600" },
   details: { marginTop: 4, color: colors.muted, lineHeight: 21 },
   error: {

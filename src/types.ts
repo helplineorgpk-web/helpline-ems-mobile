@@ -43,6 +43,11 @@ export type Attendance = {
   checkOutAt: string | null;
   // Closed by the 8 PM auto check-out rather than by the employee.
   autoCheckedOut?: boolean | null;
+  // Marked from the admin dashboard (for example when the app could not check in).
+  manualEntry?: boolean | null;
+  // Set when an admin marked or corrected this day, with their optional reason.
+  adminName?: string | null;
+  adminNote?: string | null;
   project?: Project | null;
 };
 

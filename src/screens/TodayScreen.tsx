@@ -87,6 +87,7 @@ export function TodayScreen() {
                   <Text style={styles.time}>
                     {today?.attendance?.checkInAt ? formatTime(today.attendance.checkInAt) : "—"}
                   </Text>
+                  {today?.attendance?.manualEntry ? <Text style={styles.timeLabel}>Marked by admin</Text> : null}
                 </View>
               </View>
               <View style={styles.timeTile}>
